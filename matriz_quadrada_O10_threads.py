@@ -2,6 +2,7 @@ import random
 import threading
 
 M = []
+results = []
 
 def cria_matriz():
     global M
@@ -28,13 +29,13 @@ def diag_principal():
     for x in diag:
         if x > maior:
             maior = x
-    print("[Thread A] diagonal principal:", diag, "(maior=", maior, ")")
+    results.append("[Thread A] diagonal principal: " + str(diag) + " (maior= " + str(maior) + " )")
 
 def soma_diag_sec():
     soma = 0
     for i in range(10):
         soma += M[i][9 - i]
-    print("[Thread B] soma diagonal secundaria:", soma)
+    results.append("[Thread B] soma diagonal secundaria: " + str(soma))
 
 def impares_linhas_pares():
     imp = []
@@ -42,8 +43,7 @@ def impares_linhas_pares():
         for v in M[i]:
             if v % 2 == 1:
                 imp.append(v)
-    print("[Thread C] impares em linhas pares:")
-    print(imp)
+    results.append("[Thread C] impares em linhas pares:\n" + str(imp))
 
 def pares_colunas_impares():
     pares = []
@@ -52,8 +52,7 @@ def pares_colunas_impares():
             v = M[i][j]
             if v % 2 == 0:
                 pares.append(v)
-    print("[Thread D] pares em colunas impares:")
-    print(pares)
+    results.append("[Thread D] pares em colunas impares:\n" + str(pares))
 
 def maior_menor():
     maior = M[0][0]
@@ -64,7 +63,7 @@ def maior_menor():
                 maior = v
             if v < menor:
                 menor = v
-    print("[Thread E] maior:", maior, "menor:", menor)
+    results.append("[Thread E] maior: " + str(maior) + " menor: " + str(menor))
 
 def main():
     random.seed()
@@ -88,6 +87,8 @@ def main():
     t3.join()
     t4.join()
     t5.join()
+
+    print("\n".join(results))
 
 if __name__ == "__main__":
     main()
